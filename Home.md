@@ -7,6 +7,12 @@ Welcome to the AscentEmu-2.4.3 wiki!
 * Flight Masters and pathing works as expected
 * Area Triggers for area discovery seem to operate as expected
 * Transports now work as expected including Zepplin Master gossips as compared to WoW Classic TBC as of the latest revision
+* Guard Gossips work as expected
+* Personal Banks work as expected
+
+
+# Partially Working
+* Guild banks I've partially implemented when bringing the core to 2.4.3 these need improvement you can't withdraw money after deposit and guild permissions are now borked when attempting to save
 
 
 

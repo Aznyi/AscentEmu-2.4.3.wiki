@@ -35,19 +35,24 @@ This layer represents pure client 2.4.3 data. No mutation occurs here.
 
 Table: spell_dbc_overrides
 
-Purpose: - Correct inaccurate DBC values - Apply server policy tuning -
-Modify proc flags - Adjust attributes - Change cooldowns - Fix targeting
-flags
+Purpose: 
+- Correct inaccurate DBC values 
+- Apply server policy tuning 
+- Modify proc flags
+- Adjust attributes
+- Change cooldowns
+- Fix targeting flags
 
-Load Order: Load DBCs → Snapshot baseline → Apply overrides → Build
-runtime resolution
+Load Order: Load DBCs → Snapshot baseline → Apply overrides → Build runtime resolution
 
 Hot Reload:
 
-.reloadtable spell_dbc_overrides
+`.reloadtable spell_dbc_overrides`
 
-Reload flow: 1) Restore baseline 2) Reapply overrides 3) Rebuild
-resolution layer
+Reload flow: 
+1) Restore baseline
+2) Reapply overrides
+3) Rebuild resolution layer
 
 This prevents cumulative mutation stacking.
 
@@ -62,33 +67,36 @@ The resolution layer computes derived spell values:
 -   Attribute masking
 -   Targeting resolution
 
-Centralizing derived value calculation eliminates scattered logic and
-reduces desync risk.
+Centralizing derived value calculation eliminates scattered logic and reduces desync risk.
 
 ## LEGACY LAYER – SpellFixes.cpp
 
 SpellFixes.cpp remains but is intentionally reduced in scope.
 
-Allowed responsibilities: - Engine-level corrections not representable
-in DBC - Combat system edge cases - Special scripting logic - Proc
-anomalies not safely expressible via SQL
+Allowed responsibilities: 
+- Engine-level corrections not representable in DBC
+- Combat system edge cases
+- Special scripting logic
+- Proc anomalies not safely expressible via SQL
 
-NOT allowed going forward: - Mass DBC overrides - Cooldown rewrites -
-Rank chain rewrites - Duration/range mass edits
+NOT allowed going forward: 
+- Mass DBC overrides 
+- Cooldown rewrites 
+- Rank chain rewrites
+- Duration/range mass edits
 
 These belong in spell_dbc_overrides.
 
 ## COOLDOWN HANDLING
 
-Old Model: Cooldown mutation inside SpellFixes.cpp (hard to audit,
-required recompile)
+Old Model: Cooldown mutation inside SpellFixes.cpp (hard to audit, required recompile)
 
-New Model: Prefer DBC correctness Apply changes via SQL overrides
-Resolve via runtime layer Avoid cumulative mutation
+New Model: Prefer DBC correctness Apply changes via SQL overrides Resolve via runtime layer Avoid cumulative mutation
 
 Optional Debug Flags:
 
-CooldownDebug = 1 PostProcessDebug = 1
+`CooldownDebug = 1 
+PostProcessDebug = 1`
 
 ## SCHEMA DOCUMENTATION
 

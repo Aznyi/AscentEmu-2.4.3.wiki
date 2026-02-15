@@ -1,6 +1,3 @@
-Modern Spell System Architecture Documentation
-
-
 # MAIN ARCHITECTURE OVERVIEW
 
 The spell system has been redesigned from a mutation-heavy legacy model

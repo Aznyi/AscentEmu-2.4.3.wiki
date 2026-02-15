@@ -1,8 +1,7 @@
 Modern Spell System Architecture Documentation
 
-=====================================================================
-MAIN ARCHITECTURE OVERVIEW
-=====================================================================
+
+# MAIN ARCHITECTURE OVERVIEW
 
 The spell system has been redesigned from a mutation-heavy legacy model
 into a layered, DBC-driven, database-override architecture.
@@ -18,9 +17,8 @@ Layered Model:
 3)  Runtime Resolution Layer (SpellInfo-style)
 4)  Minimal Legacy Fix Layer (SpellFixes.cpp)
 
-===================================================================== 1.
-BASE DBC LOAD
-=====================================================================
+
+## BASE DBC LOAD
 
 At world startup, the following DBCs are loaded:
 
@@ -36,9 +34,7 @@ At world startup, the following DBCs are loaded:
 
 This layer represents pure client 2.4.3 data. No mutation occurs here.
 
-===================================================================== 2.
-DATABASE-DRIVEN OVERRIDES
-=====================================================================
+## DATABASE-DRIVEN OVERRIDES
 
 Table: spell_dbc_overrides
 
@@ -58,9 +54,7 @@ resolution layer
 
 This prevents cumulative mutation stacking.
 
-===================================================================== 3.
-RUNTIME RESOLUTION LAYER
-=====================================================================
+## RUNTIME RESOLUTION LAYER
 
 The resolution layer computes derived spell values:
 
@@ -74,9 +68,7 @@ The resolution layer computes derived spell values:
 Centralizing derived value calculation eliminates scattered logic and
 reduces desync risk.
 
-===================================================================== 4.
-LEGACY LAYER – SpellFixes.cpp
-=====================================================================
+## LEGACY LAYER – SpellFixes.cpp
 
 SpellFixes.cpp remains but is intentionally reduced in scope.
 
@@ -89,9 +81,7 @@ Rank chain rewrites - Duration/range mass edits
 
 These belong in spell_dbc_overrides.
 
-=====================================================================
-COOLDOWN HANDLING
-=====================================================================
+## COOLDOWN HANDLING
 
 Old Model: Cooldown mutation inside SpellFixes.cpp (hard to audit,
 required recompile)
@@ -103,9 +93,7 @@ Optional Debug Flags:
 
 CooldownDebug = 1 PostProcessDebug = 1
 
-=====================================================================
-SCHEMA DOCUMENTATION
-=====================================================================
+## SCHEMA DOCUMENTATION
 
 Table: spell_dbc_overrides
 
@@ -115,25 +103,16 @@ override - duration override - proc flag override
 
 Overrides apply after baseline restoration.
 
-=====================================================================
-MIGRATION GUIDE (FROM STOCK ASCENT)
-=====================================================================
+## MIGRATION GUIDE (FROM STOCK ASCENT)
 
 Step 1: Audit SpellFixes.cpp
-
 Step 2: Identify direct DBC field mutations
-
 Step 3: Convert simple mutations into SQL overrides
-
 Step 4: Remove redundant C++ mutation
-
 Step 5: Retest via hot reload
-
 Goal: SpellFixes.cpp becomes minimal and surgical.
 
-=====================================================================
-DEVELOPER DEBUGGING GUIDE
-=====================================================================
+## DEVELOPER DEBUGGING GUIDE
 
 When debugging a spell:
 
@@ -145,9 +124,7 @@ When debugging a spell:
 
 Use debug flags to trace resolution.
 
-=====================================================================
-COMPARISON: ORIGINAL VS MODERN SYSTEM
-=====================================================================
+## COMPARISON: ORIGINAL VS MODERN SYSTEM
 
 Original Ascent: - Heavy hardcoded mutation - No hot reload - Poor
 auditability - Scattered derived logic
@@ -155,9 +132,7 @@ auditability - Scattered derived logic
 Modern System: - Layered architecture - SQL-driven tuning - Hot reload
 support - Centralized runtime resolution - Safer mutation model
 
-=====================================================================
-CHANGELOG SUMMARY (STRUCTURAL)
-=====================================================================
+## CHANGELOG SUMMARY (STRUCTURAL)
 
 -   Introduced layered spell architecture
 -   Added spell_dbc_overrides table
@@ -166,16 +141,10 @@ CHANGELOG SUMMARY (STRUCTURAL)
 -   Reduced SpellFixes.cpp mutation scope
 -   Centralized runtime resolution
 
-=====================================================================
-FUTURE ROADMAP
-=====================================================================
+## FUTURE ROADMAP
 
 -   Complete SpellInfo refactor
 -   Automated detection of redundant SpellFixes entries
 -   CMangos DBC structural validation tooling
 -   SQL migration generator for legacy fixes
 -   Config-driven policy layer
-
-=====================================================================
-END OF DOCUMENT
-=====================================================================

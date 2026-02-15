@@ -47,7 +47,7 @@ Load Order: Load DBCs → Snapshot baseline → Apply overrides → Build runtim
 
 Hot Reload:
 
-`.reloadtable spell_dbc_overrides`
+.reloadtable spell_dbc_overrides
 
 Reload flow: 
 1) Restore baseline
@@ -95,16 +95,21 @@ New Model: Prefer DBC correctness Apply changes via SQL overrides Resolve via ru
 
 Optional Debug Flags:
 
-`CooldownDebug = 1 
-PostProcessDebug = 1`
+* CooldownDebug = 1 
+* PostProcessDebug = 1
 
 ## SCHEMA DOCUMENTATION
 
 Table: spell_dbc_overrides
 
-Key Fields: - spell_id (primary reference) - override_mask (which fields
-are overridden) - attribute overrides - cooldown override - range
-override - duration override - proc flag override
+Key Fields: 
+- spell_id (primary reference)
+- override_mask (which fields are overridden)
+- attribute overrides
+- cooldown override
+- range override
+- duration override
+- proc flag override
 
 Overrides apply after baseline restoration.
 
@@ -131,11 +136,18 @@ Use debug flags to trace resolution.
 
 ## COMPARISON: ORIGINAL VS MODERN SYSTEM
 
-Original Ascent: - Heavy hardcoded mutation - No hot reload - Poor
-auditability - Scattered derived logic
+Original Ascent: 
+- Heavy hardcoded mutation
+- No hot reload
+- Poor auditability
+- Scattered derived logic
 
-Modern System: - Layered architecture - SQL-driven tuning - Hot reload
-support - Centralized runtime resolution - Safer mutation model
+Modern System:
+- Layered architecture
+- SQL-driven tuning
+- Hot reload support
+- Centralized runtime resolution
+- Safer mutation model
 
 ## CHANGELOG SUMMARY (STRUCTURAL)
 

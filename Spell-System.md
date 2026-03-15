@@ -3,9 +3,13 @@
 The spell system has been redesigned from a mutation-heavy legacy model
 into a layered, DBC-driven, database-override architecture.
 
-Design Goals: - Minimize hardcoded mutation - Improve auditability -
-Enable SQL-based live tuning - Preserve 2.4.3 DBC fidelity - Support hot
-reload - Gradually retire SpellFixes.cpp
+Design Goals: 
+- Minimize hardcoded mutation 
+- Improve auditability 
+- Enable SQL-based live tuning
+- Preserve 2.4.3 DBC fidelity
+- Support hot reload 
+- Gradually retire SpellFixes.cpp
 
 Layered Model:
 
@@ -112,15 +116,6 @@ Key Fields:
 - proc flag override
 
 Overrides apply after baseline restoration.
-
-## MIGRATION GUIDE (FROM STOCK ASCENT)
-
-Step 1: Audit SpellFixes.cpp
-Step 2: Identify direct DBC field mutations
-Step 3: Convert simple mutations into SQL overrides
-Step 4: Remove redundant C++ mutation
-Step 5: Retest via hot reload
-Goal: SpellFixes.cpp becomes minimal and surgical.
 
 ## DEVELOPER DEBUGGING GUIDE
 

@@ -6,8 +6,8 @@ It is intentionally written as an importer mapping, not as a promise that the As
 
 ## Status
 
-- `Ascent` table names and field expectations are confirmed from [world_structure.sql](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/sql/world_structure.sql) and the core loaders in [ObjectStorage.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectStorage.cpp), [ObjectMgr.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectMgr.cpp), [Creature.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Creature.cpp), and [GameObject.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/GameObject.cpp).
-- `CMaNGOS` source table names below are confirmed from the attached [mangos.sql](C:/Users/colby/Downloads/mangos.sql). Field-level transforms still need exact validation as the importer is implemented.
+- `Ascent` table names and field expectations are confirmed from [world_structure.sql](https://github.com/Aznyi/AscentEmu-2.4.3/blob/main/Alpha/Core/sql/world_structure.sql) and the core loaders in [ObjectStorage.cpp](https://github.com/Aznyi/AscentEmu-2.4.3/blob/main/Alpha/Core/src/ascent-world/ObjectStorage.cpp), [ObjectMgr.cpp](https://github.com/Aznyi/AscentEmu-2.4.3/blob/main/Alpha/Core/src/ascent-world/ObjectMgr.cpp), [Creature.cpp](https://github.com/Aznyi/AscentEmu-2.4.3/blob/main/Alpha/Core/src/ascent-world/Creature.cpp), and [GameObject.cpp](https://github.com/Aznyi/AscentEmu-2.4.3/blob/main/Alpha/Core/src/ascent-world/GameObject.cpp).
+- `CMaNGOS` source table names below are confirmed from the attached [mangos.sql](https://github.com/cmangos/tbc-db). Field-level transforms still need exact validation as the importer is implemented.
 
 ## Principles
 
@@ -41,11 +41,11 @@ The current core loads or mutates these world tables directly:
 
 Relevant code paths:
 
-- [ObjectStorage.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectStorage.cpp)
-- [ObjectMgr.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectMgr.cpp)
-- [Creature.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Creature.cpp)
-- [GameObject.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/GameObject.cpp)
-- [Map.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Map.cpp)
+- ObjectStorage.cpp
+- ObjectMgr.cpp
+- Creature.cpp
+- GameObject.cpp
+- Map.cpp
 
 ## Migration Phases
 
@@ -59,8 +59,6 @@ Relevant code paths:
 - gameobject spawns
 
 Phase 1 implementation artifact:
-
-- [CMANGOS_TBC_PHASE1_IMPORT.sql](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/DB/CMANGOS_TBC_PHASE1_IMPORT.sql)
 
 Current importer policy:
 
@@ -220,9 +218,9 @@ Ascent target:
 
 Observed Ascent usage:
 
-- [Creature.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Creature.cpp)
-- [Map.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Map.cpp)
-- [ObjectMgr.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectMgr.cpp)
+- Creature.cpp
+- Map.cpp
+- ObjectMgr.cpp
 
 Initial mapping:
 

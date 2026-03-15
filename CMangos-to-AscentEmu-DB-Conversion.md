@@ -239,7 +239,7 @@ Initial mapping:
 
 Primary risk:
 
-- `creature_spawns` is one of the most schema-sensitive imports. We need the exact Ascent column order extracted before writing the importer, because [Map.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Map.cpp) explicitly warns on wrong column counts.
+- `creature_spawns` is one of the most schema-sensitive imports. We need the exact Ascent column order extracted before writing the importer, because Map.cpp explicitly warns on wrong column counts.
 - The phase 1 SQL importer now uses the exact `world_structure.sql` column order. Remaining risk is semantic rather than structural, especially for `flags`, `bytes`, `bytes2`, and movement/addon behavior that CMaNGOS stores differently.
 
 ### 4. Creature waypoints
@@ -298,8 +298,8 @@ Ascent target:
 
 Observed Ascent usage:
 
-- [ObjectStorage.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectStorage.cpp)
-- [GameObject.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/GameObject.cpp)
+- ObjectStorage.cpp
+- GameObject.cpp
 
 Initial mapping:
 
@@ -358,9 +358,9 @@ Ascent target:
 
 Observed Ascent usage:
 
-- [ObjectStorage.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectStorage.cpp)
-- [Quest.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Quest.cpp)
-- [Quest.h](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/Quest.h)
+- ObjectStorage.cpp
+- Quest.cpp
+- Quest.h
 
 Initial mapping:
 
@@ -442,7 +442,7 @@ Confirmed Ascent target fields:
 
 Observed Ascent loader:
 
-- [ObjectMgr.cpp](/D:/Server/Github/Ascent-2.4.3/AscentEmu-2.4.3/Alpha/Core/src/ascent-world/ObjectMgr.cpp)
+- ObjectMgr.cpp
 
 Initial mapping:
 

@@ -2,13 +2,20 @@ Welcome to the AscentEmu-2.4.3 wiki!
 
 
 
-# Tested Systems
+# # Tested Systems
 
 * Flight Masters and pathing works as expected
 * Area Triggers for area discovery seem to operate as expected
 * Transports now work as expected including Zepplin Master gossips as compared to WoW Classic TBC as of the latest revision
 * Guard Gossips work as expected
 * Personal Banks work as expected
+
+
+### Battlegrounds:
+
+Alterac Valley is mostly finished, there are some items that other emulators don't have such as the bombing animations that need to be wrapped up.
+WSG has been tested and is blizlike.
+Arathi Basin has been tested and is now blizzlike.
 
 
 # Partially Working

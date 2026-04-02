@@ -1,4 +1,4 @@
-# Client Data Extraction
+# Overview
 
 This page covers extracting the client data needed by Ascent TBC from a WoW `2.4.3.8606` client.
 
